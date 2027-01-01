@@ -1,0 +1,19 @@
+/* Barlow and Barlow Condensed from Google Fonts. See barlow-OFL.txt. */
+@font-face {
+  font-family: Barlow;
+  src: url("barlow-semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url("barlow-extrabold.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("barlow-condensed-black.ttf") format("truetype");
+  font-weight: 900;
+  font-display: swap;
+}

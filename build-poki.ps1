@@ -4,7 +4,8 @@ $build = Join-Path $output 'poki'
 $archive = Join-Path $output 'tubin-penguin-poki.zip'
 New-Item -ItemType Directory -Path $build -Force | Out-Null
 
-$assets = 'game.js', 'style.css', 'poki-platform.js', 'icon-192.png', 'apple-touch-icon.png', 'share.jpg'
+$assets = 'game.js', 'impact-audio.js', 'snow-audio.js', 'style.css', 'poki-platform.js', 'icon-192.png', 'apple-touch-icon.png', 'share.jpg'
+$assets += 'game-fonts.css', 'barlow-semibold.ttf', 'barlow-extrabold.ttf', 'barlow-condensed-black.ttf', 'barlow-OFL.txt'
 foreach ($asset in $assets) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $asset) -Destination $build -Force
 }
