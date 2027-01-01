@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2d86e8">
+<title>Tubin' Penguin</title>
+<link rel="stylesheet" href="style.css">
+<meta name="description" content="Slide a penguin down a snowy mountain: race 7 rivals, play 30 adventure levels or go endless. Free, in your browser.">
+<meta property="og:title" content="Tubin' Penguin"><meta property="og:description" content="Slide a penguin down a snowy mountain: race 7 rivals, play 30 adventure levels or go endless. Free, in your browser."><meta property="og:image" content="share.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="grade"></div>
+
+<div id="hud">
+  <div class="top">
+    <button class="round" data-act="pause" aria-label="Pause">❚❚</button>
+    <div class="scorebox"><div id="h-score">0</div><div class="sub"><span id="h-mult">x1</span> · <span id="h-dist">0 m</span></div></div>
+    <div class="coinpill"><i class="coin"></i><span id="h-coins">0</span></div>
+  </div>
+  <div id="fever-wrap"><i id="h-fever"></i><b>FEVER</b></div>
+  <div class="powers">
+    <div id="p-magnet" hidden>Magnet<i></i></div>
+    <div id="p-shield" hidden>Shield<i></i></div>
+    <div id="p-double" hidden>Double<i></i></div>
+  </div>
+  <div id="track"><i class="me"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="goals-hud"></div>
+  <div id="hint"></div>
+  <div id="specials"></div>
+  <button id="item-btn" aria-label="Use item"><span>?</span><small>No item</small></button>
+</div>
+<div id="danger"></div>
+<div id="popup"></div>
+<div id="flash"></div>
+<div id="banner"><b id="banner-title"></b><span id="banner-sub"></span></div>
+<div id="toast"></div>
+<div id="count"></div>
+<div id="busy" hidden></div>
+
+<section class="screen" id="home">
+  <div class="top">
+    <button class="round" data-act="settings" aria-label="Settings">⚙</button>
+    <button class="shopbtn" data-act="shop">🛒 Shop</button>
+    <div class="coinpill"><i class="coin"></i><span id="m-coins">0</span></div>
+  </div>
+  <div class="split">
+    <div class="side">
+      <h1><span>TUBIN’</span>PENGUIN</h1>
+      <div class="stats">Best <b id="m-best">0</b> · Multiplier <b id="m-mult">x1</b></div>
+      <div class="spacer"></div>
+      <button class="btn gold small" id="daily-btn" data-act="daily">🎁 Claim daily reward</button>
+    </div>
+    <div class="side">
+      <div class="card"><div id="m-missions"></div></div>
+      <button class="btn race adv" data-act="race">🏁 RACE<small>8 riders</small></button>
+      <div class="row">
+        <button class="btn blue grow" data-act="play">Endless</button>
+        <button class="btn green grow" data-act="adventure">Adventure<small id="m-adv"></small></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen dim" id="map">
+  <div class="top">
+    <button class="round" data-act="back" aria-label="Back">←</button>
+    <h2>Adventure</h2>
+    <div class="coinpill">★ <span id="map-stars">0</span></div>
+  </div>
+  <div id="map-list"></div>
+</section>
+
+<section class="screen intro" id="intro">
+  <div class="card">
+    <h2 id="i-title">Level 1</h2>
+    <div class="muted" id="i-sub"></div>
+    <ul class="goals" id="i-goals"></ul>
+    <div class="muted" id="i-keys"></div>
+    <button class="btn play" data-act="go">TAP TO START</button>
+    <button class="link" data-act="map">All levels</button>
+  </div>
+</section>
+
+<section class="screen dim" id="level-end">
+  <div class="spacer"></div>
+  <div class="card">
+    <h2 id="e-title">Level complete</h2>
+    <div id="e-stars"></div>
+    <ul class="goals" id="e-goals"></ul>
+    <div id="e-coins"></div>
+    <div id="e-gate" class="muted"></div>
+    <button class="btn reward small" id="e-double" data-act="double">🎬 Watch ad: double coins</button>
+  </div>
+  <div class="row">
+    <button class="btn blue" data-act="map">Levels</button>
+    <button class="btn blue" id="e-retry" data-act="retry">Retry</button>
+    <button class="btn play" id="e-next" data-act="next">NEXT</button>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+<section class="screen dim" id="shop">
+  <div class="top">
+    <button class="round" data-act="back" aria-label="Back">←</button>
+    <h2>Shop</h2>
+    <div class="coinpill"><i class="coin"></i><span id="s-coins">0</span></div>
+  </div>
+  <div class="tabs"><button data-tab="tubes">Tubes</button><button data-tab="hats">Hats</button><button data-tab="upgrades">Power-ups</button><button data-tab="gear">Race gear</button></div>
+  <div class="list" id="s-list"></div>
+</section>
+
+<section class="screen dim" id="settings">
+  <div class="spacer"></div>
+  <div class="card">
+    <h2>Settings</h2>
+    <button class="toggle" data-toggle="music">Music<i></i></button>
+    <button class="toggle" data-toggle="sfx">Sound effects<i></i></button>
+    <button class="toggle" data-toggle="haptics">Vibration<i></i></button>
+    <button class="btn blue" data-act="back">Done</button>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+<section class="screen dim" id="pause">
+  <div class="spacer"></div>
+  <div class="card">
+    <h2>Paused</h2>
+    <div id="p-missions"></div>
+    <button class="toggle" data-toggle="music">Music<i></i></button>
+    <button class="toggle" data-toggle="sfx">Sound effects<i></i></button>
+    <button class="btn play" data-act="resume">RESUME</button>
+    <button class="link" data-act="home">Quit run</button>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+<section class="screen dim" id="revive">
+  <div class="spacer"></div>
+  <div class="card">
+    <h2>Keep going?</h2>
+    <div id="rev-ring"><span id="rev-sec">5</span></div>
+    <button class="btn play" id="rev-coins" data-act="revive">REVIVE <i class="coin"></i> <span id="rev-price">100</span></button>
+    <div class="muted">You have <span id="rev-have">0</span> coins</div>
+    <button class="btn play" id="rev-skip-big" data-act="skip">CONTINUE ▸</button>
+    <button class="btn reward small" id="rev-ad" data-act="revive-ad">🎬 Watch ad to revive</button>
+    <button class="link" id="rev-skip" data-act="skip">No thanks</button>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+<section class="screen dim" id="results">
+  <div class="spacer"></div>
+  <div class="card">
+    <h2 id="r-title">WIPEOUT!</h2>
+    <div id="r-score">0</div>
+    <div class="muted" id="r-best"></div>
+    <div class="trio">
+      <div><b id="r-dist">0 m</b><span>Distance</span></div>
+      <div><b id="r-coins">0</b><span>Coins</span></div>
+      <div><b id="r-near">0</b><span>Stunts</span></div>
+    </div>
+    <div id="r-goal" data-act="shop"><div><b id="r-goal-name"></b><span id="r-goal-num"></span></div><div class="bar"><i id="r-goal-bar"></i></div></div>
+    <div id="r-missions"></div>
+    <button class="btn reward small" id="r-double" data-act="double">🎬 Watch ad: double coins</button>
+  </div>
+  <div class="row">
+    <button class="btn blue" data-act="home">Home</button>
+    <button class="btn play" data-act="play">AGAIN</button>
+  </div>
+</section>
+
+<section class="screen dim" id="race-results">
+  <div class="spacer"></div>
+  <div class="card">
+    <h2 id="rr-title">1st PLACE</h2>
+    <div class="muted" id="rr-coins"></div>
+    <ol id="rr-list"></ol>
+  </div>
+  <div class="row">
+    <button class="btn blue" data-act="home">Home</button>
+    <button class="btn play" data-act="race">RACE AGAIN</button>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+<script src="game.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
