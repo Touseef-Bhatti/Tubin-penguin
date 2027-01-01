@@ -1,4 +1,4 @@
-const CACHE = 'tubin-penguin-colored-icons-1', FILES = ["./","apple-touch-icon.png","barlow-condensed-black.ttf","barlow-extrabold.ttf","barlow-semibold.ttf","game-fonts.css","game.js","icon-192.png","icon-512.png","impact-audio.js","index.html","manifest.webmanifest","share.jpg","snow-audio.js","style.css"];
+const CACHE = 'tubin-penguin-reward-popup-1', FILES = ["./","apple-touch-icon.png","barlow-condensed-black.ttf","barlow-extrabold.ttf","barlow-semibold.ttf","game-fonts.css","game.js","icon-192.png","icon-512.png","impact-audio.js","index.html","manifest.webmanifest","share.jpg","snow-audio.js","style.css"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('tubin-penguin-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

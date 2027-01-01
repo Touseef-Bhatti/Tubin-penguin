@@ -1,7 +1,7 @@
 {
   "name": "Tubin' Penguin",
   "short_name": "Tubin Penguin",
-  "description": "Slide a penguin down a snowy mountain: race 7 rivals, play 30 adventure levels or go endless. Free, in your browser.",
+  "description": "Slide a penguin down a snowy mountain: race 7 rivals, play 42 adventure levels or go endless. Free, in your browser.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

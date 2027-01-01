@@ -7,8 +7,8 @@
 <title>Tubin' Penguin</title>
 <link rel="stylesheet" href="game-fonts.css">
 <link rel="stylesheet" href="style.css">
-<meta name="description" content="Slide a penguin down a snowy mountain: race 7 rivals, play 30 adventure levels or go endless. Free, in your browser.">
-<meta property="og:title" content="Tubin' Penguin"><meta property="og:description" content="Slide a penguin down a snowy mountain: race 7 rivals, play 30 adventure levels or go endless. Free, in your browser."><meta property="og:image" content="share.jpg"><meta property="og:type" content="website">
+<meta name="description" content="Slide a penguin down a snowy mountain: race 7 rivals, play 42 adventure levels or go endless. Free, in your browser.">
+<meta property="og:title" content="Tubin' Penguin"><meta property="og:description" content="Slide a penguin down a snowy mountain: race 7 rivals, play 42 adventure levels or go endless. Free, in your browser."><meta property="og:image" content="share.jpg"><meta property="og:type" content="website">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
@@ -227,14 +227,19 @@
     <header class="home-toolbar">
       <div class="home-balance"><i class="coin" aria-hidden="true"></i><span id="m-coins">0</span><span>Coins</span></div>
       <button class="home-tool" type="button" data-act="shop"><span aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-shop"></use></svg></span> Shop</button>
+      <button class="home-tool home-inventory" type="button" data-act="inventory">Inventory</button>
       <button class="home-tool home-settings" type="button" data-act="settings" aria-label="Settings"><span aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-settings"></use></svg></span></button>
     </header>
 
     <div class="home-hero">
-      <h1 id="home-title"><span>Tubin’</span> Penguin</h1>
+      <h1 id="home-title" tabindex="-1"><span>Tubin’</span> Penguin</h1>
       <dl class="home-stats">
         <div><dt>Best score</dt><dd id="m-best">0</dd></div>
         <div><dt>Multiplier</dt><dd id="m-mult">x1</dd></div>
+        <div class="rider-stat">
+          <dt>Rider Level</dt>
+          <dd><span id="rider-level">1</span><progress id="rider-progress" max="100" value="0" aria-label="XP toward the next Rider Level"></progress><small id="rider-xp">0 / 100 XP</small></dd>
+        </div>
       </dl>
     </div>
 
@@ -256,7 +261,7 @@
       </div>
 
       <div class="home-extras">
-        <button class="home-daily" type="button" id="daily-btn" data-act="daily" hidden><span aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-gift"></use></svg></span> Claim daily reward</button>
+        <button class="home-daily" type="button" id="daily-btn" data-act="daily"><span aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-gift"></use></svg></span><span class="daily-copy"><strong id="daily-label">Daily gift</strong><small id="daily-detail"></small></span></button>
         <details class="home-missions">
           <summary>Missions</summary>
           <div id="m-missions"></div>
@@ -280,9 +285,30 @@
     <div id="mode-guide-item-row"><dt>Use item</dt><dd id="mode-guide-item"></dd></div>
   </dl>
   <p id="mode-guide-tip"></p>
+  <div id="course-field" hidden>
+    <label for="course-select">Map</label>
+    <select id="course-select">
+      <option value="">Tour (changing scenery)</option>
+    </select>
+  </div>
   <form method="dialog" class="mode-guide-actions">
     <button type="submit" value="cancel" class="btn blue">Back</button>
     <button type="submit" value="continue" class="btn" id="mode-guide-continue" autofocus></button>
+  </form>
+</dialog>
+
+<dialog id="reward-popup" aria-labelledby="reward-title">
+  <div class="reward-hero">
+    <span class="reward-spark" aria-hidden="true"></span>
+    <span class="reward-spark" aria-hidden="true"></span>
+    <span class="reward-spark" aria-hidden="true"></span>
+    <span class="reward-medallion" aria-hidden="true"><svg class="ui-icon"><use id="reward-emblem" href="#icon-trophy"></use></svg></span>
+    <h2 id="reward-title">Run rewards</h2>
+  </div>
+  <dl id="reward-amounts"></dl>
+  <p id="reward-level" hidden></p>
+  <form method="dialog">
+    <button class="btn" id="reward-continue" autofocus>Continue <svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
   </form>
 </dialog>
 
@@ -309,10 +335,11 @@
 <section class="screen dim" id="level-end">
   <div class="spacer"></div>
   <div class="card">
-    <h2 id="e-title">Level complete</h2>
+    <h2 id="e-title" tabindex="-1">Level complete</h2>
     <div id="e-stars"></div>
     <ul class="goals" id="e-goals"></ul>
     <div id="e-coins"></div>
+    <div class="result-xp" id="e-xp"></div>
     <div id="e-gate" class="muted"></div>
     <button class="btn reward small" id="e-double" data-act="double"><svg class="ui-icon" aria-hidden="true"><use href="#icon-video"></use></svg> Watch ad: double coins</button>
   </div>
@@ -330,7 +357,7 @@
     <h2>Shop</h2>
     <div class="coinpill"><i class="coin"></i><span id="s-coins">0</span></div>
   </div>
-  <div class="tabs"><button data-tab="tubes">Tubes</button><button data-tab="hats">Hats</button><button data-tab="upgrades">Power-ups</button><button data-tab="gear">Race gear</button></div>
+  <div class="tabs"><button data-tab="tubes">Tubes</button><button data-tab="hats">Hats</button><button data-tab="upgrades">Power-ups</button><button data-tab="gear">Race gear</button><button data-tab="inventory">Inventory</button></div>
   <div class="list" id="s-list"></div>
 </section>
 
@@ -379,7 +406,7 @@
 <section class="screen dim" id="results">
   <div class="spacer"></div>
   <div class="card">
-    <h2 id="r-title">WIPEOUT!</h2>
+    <h2 id="r-title" tabindex="-1">WIPEOUT!</h2>
     <div id="r-score">0</div>
     <div class="muted" id="r-best"></div>
     <div class="trio">
@@ -387,6 +414,7 @@
       <div><b id="r-coins">0</b><span>Coins</span></div>
       <div><b id="r-near">0</b><span>Stunts</span></div>
     </div>
+    <div class="result-xp" id="r-xp"></div>
     <div id="r-goal" data-act="shop"><div><b id="r-goal-name"></b><span id="r-goal-num"></span></div><div class="bar"><i id="r-goal-bar"></i></div></div>
     <div id="r-missions"></div>
     <button class="btn reward small" id="r-double" data-act="double"><svg class="ui-icon" aria-hidden="true"><use href="#icon-video"></use></svg> Watch ad: double coins</button>
@@ -418,6 +446,7 @@
           </div>
           <div><dt>Race prize</dt><dd id="rr-prize"></dd></div>
           <div><dt>Collected</dt><dd id="rr-collected"></dd></div>
+          <div><dt>Progress</dt><dd class="result-xp" id="rr-xp"></dd></div>
         </dl>
       </div>
 
