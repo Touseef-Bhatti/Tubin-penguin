@@ -193,6 +193,21 @@ body.adventure #h-score{font-size:32px}
   .powers{margin-top:4px}
   #popup{top:38%;font-size:24px}
 }
+@media (pointer: coarse) {
+  body.race #item-btn {
+    left: calc(env(safe-area-inset-left) + 16px);
+    right: auto;
+  }
+  body.race #specials {
+    left: calc(env(safe-area-inset-left) + 34px);
+    right: auto;
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  body.race #specials {
+    left: calc(env(safe-area-inset-left) + 124px);
+  }
+}
 @media (min-height:900px) and (min-width:900px) and (pointer:fine){.screen,#hud{zoom:1.25}}
 /* Level goals */
 #goals-hud{display:none}
