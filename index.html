@@ -40,29 +40,69 @@
 <div id="count"></div>
 <div id="busy" hidden></div>
 
-<section class="screen" id="home">
-  <div class="top">
-    <button class="round" data-act="settings" aria-label="Settings">⚙</button>
-    <button class="shopbtn" data-act="shop">🛒 Shop</button>
-    <div class="coinpill"><i class="coin"></i><span id="m-coins">0</span></div>
-  </div>
-  <div class="split">
-    <div class="side">
-      <h1><span>TUBIN’</span>PENGUIN</h1>
-      <div class="stats">Best <b id="m-best">0</b> · Multiplier <b id="m-mult">x1</b></div>
-      <div class="spacer"></div>
-      <button class="btn gold small" id="daily-btn" data-act="daily">🎁 Claim daily reward</button>
+<section class="screen" id="home" aria-labelledby="home-title">
+  <div class="home-layout">
+    <header class="home-toolbar">
+      <div class="home-balance"><i class="coin" aria-hidden="true"></i><span id="m-coins">0</span><span>Coins</span></div>
+      <button class="home-tool" type="button" data-act="shop"><span aria-hidden="true">🛒</span> Shop</button>
+      <button class="home-tool home-settings" type="button" data-act="settings" aria-label="Settings"><span aria-hidden="true">⚙</span></button>
+    </header>
+
+    <div class="home-hero">
+      <h1 id="home-title"><span>Tubin’</span> Penguin</h1>
+      <dl class="home-stats">
+        <div><dt>Best score</dt><dd id="m-best">0</dd></div>
+        <div><dt>Multiplier</dt><dd id="m-mult">x1</dd></div>
+      </dl>
     </div>
-    <div class="side">
-      <div class="card"><div id="m-missions"></div></div>
-      <button class="btn race adv" data-act="race">🏁 RACE<small>8 riders</small></button>
-      <div class="row">
-        <button class="btn blue grow" data-act="play">Endless</button>
-        <button class="btn green grow" data-act="adventure">Adventure<small id="m-adv"></small></button>
+
+    <div class="home-dock">
+      <div class="home-modes" aria-label="Game modes" role="group">
+        <button class="home-mode home-race" type="button" data-act="race">
+          <span class="home-mode-icon" aria-hidden="true">🏁</span>
+          <span class="home-mode-copy"><strong>Race</strong><small>8 riders · 1,500 m</small></span>
+          <span class="home-mode-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="home-mode" type="button" data-act="adventure">
+          <span class="home-mode-icon" aria-hidden="true">🏔️</span>
+          <span class="home-mode-copy"><strong>Adventure</strong><small id="m-adv"></small></span>
+        </button>
+        <button class="home-mode" type="button" data-act="play">
+          <span class="home-mode-icon" aria-hidden="true">∞</span>
+          <span class="home-mode-copy"><strong>Endless</strong><small>Chase your best</small></span>
+        </button>
       </div>
+
+      <div class="home-extras">
+        <button class="home-daily" type="button" id="daily-btn" data-act="daily" hidden><span aria-hidden="true">🎁</span> Claim daily reward</button>
+        <details class="home-missions">
+          <summary>Missions</summary>
+          <div id="m-missions"></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="home-controls">
+      <p class="home-touch-controls">Drag to steer · Tap to jump</p>
+      <p class="home-key-controls"><span><kbd>←</kbd> <kbd>→</kbd> Steer</span><span><kbd>↑</kbd> Jump</span><span><kbd>↓</kbd> Dive</span><span><kbd>Space</kbd> Use race item</span></p>
     </div>
   </div>
 </section>
+
+<dialog id="mode-guide" aria-labelledby="mode-guide-title" aria-describedby="mode-guide-goal">
+  <h2 id="mode-guide-title"></h2>
+  <p id="mode-guide-goal"></p>
+  <dl class="mode-guide-controls">
+    <div><dt>Steer</dt><dd id="mode-guide-steer"></dd></div>
+    <div><dt>Jump</dt><dd id="mode-guide-jump"></dd></div>
+    <div id="mode-guide-item-row"><dt>Use item</dt><dd id="mode-guide-item"></dd></div>
+  </dl>
+  <p id="mode-guide-tip"></p>
+  <form method="dialog" class="mode-guide-actions">
+    <button type="submit" value="cancel" class="btn blue">Back</button>
+    <button type="submit" value="continue" class="btn" id="mode-guide-continue" autofocus></button>
+  </form>
+</dialog>
 
 <section class="screen dim" id="map">
   <div class="top">
@@ -172,18 +212,41 @@
   </div>
 </section>
 
-<section class="screen dim" id="race-results">
-  <div class="spacer"></div>
-  <div class="card">
-    <h2 id="rr-title">1st PLACE</h2>
-    <div class="muted" id="rr-coins"></div>
-    <ol id="rr-list"></ol>
+<section class="screen dim" id="race-results" aria-labelledby="rr-title">
+  <div class="race-report">
+    <header class="race-report-header">
+      <span class="race-report-flag" aria-hidden="true">🏁</span>
+      <h2 id="rr-title" tabindex="-1">Race results</h2>
+    </header>
+
+    <div class="race-report-body">
+      <div class="race-summary">
+        <div class="race-finish" id="rr-finish">
+          <span>Finish position</span>
+          <strong id="rr-place"></strong>
+          <span>of <b id="rr-riders"></b> riders</span>
+        </div>
+        <dl class="race-rewards">
+          <div class="race-rewards-total">
+            <dt><i class="coin" aria-hidden="true"></i> Coins earned</dt>
+            <dd id="rr-coins"></dd>
+          </div>
+          <div><dt>Race prize</dt><dd id="rr-prize"></dd></div>
+          <div><dt>Collected</dt><dd id="rr-collected"></dd></div>
+        </dl>
+      </div>
+
+      <div class="race-standings">
+        <h3 id="rr-standings-title">Final standings</h3>
+        <ol id="rr-list" aria-labelledby="rr-standings-title"></ol>
+      </div>
+    </div>
+
+    <footer class="race-report-actions">
+      <button class="race-result-home" type="button" data-act="home">Home</button>
+      <button class="race-result-replay" type="button" data-act="race"><span aria-hidden="true">↻</span> Race again</button>
+    </footer>
   </div>
-  <div class="row">
-    <button class="btn blue" data-act="home">Home</button>
-    <button class="btn play" data-act="race">RACE AGAIN</button>
-  </div>
-  <div class="spacer"></div>
 </section>
 
 <script src="game.js"></script>
